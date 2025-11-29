@@ -27,15 +27,16 @@ This script automates the process of managing multiple Onomondo SIMs through a c
 The fastest way to get started:
 
 ```bash
-# 1. Set your API token as an environment variable
-export ONOMONDO_API_TOKEN="your-api-token-here"
-
-# 2. Run the script
+# Option 1: Use a .env file (recommended)
+cp .env.example .env
+# Edit .env with your token, then:
 ./onomondo_sim_manager.sh
-```
 
-Or use command line arguments:
-```bash
+# Option 2: Set environment variable
+export ONOMONDO_API_TOKEN="your-api-token-here"
+./onomondo_sim_manager.sh
+
+# Option 3: Use command line arguments
 ./onomondo_sim_manager.sh --token "your-token" --whitelist "2G3G-Only"
 ```
 
@@ -96,7 +97,7 @@ There are multiple ways to provide your API token (in priority order):
 ./onomondo_sim_manager.sh --token "your-token" --whitelist "2G3G-Only"
 ```
 
-#### 2. Environment Variable (Recommended for security)
+#### 2. Environment Variable (Recommended for CI/CD)
 
 ```bash
 export ONOMONDO_API_TOKEN="your-api-token-here"
@@ -108,7 +109,30 @@ To make it persistent, add to your `~/.bashrc` or `~/.zshrc`:
 echo 'export ONOMONDO_API_TOKEN="your-api-token-here"' >> ~/.bashrc
 ```
 
-#### 3. Config File (Recommended for convenience)
+#### 3. .env File (Recommended for local development)
+
+Copy the example file and edit it:
+
+```bash
+cp .env.example .env
+# Edit .env with your values
+```
+
+Your `.env` file:
+```bash
+# .env
+API_TOKEN=your-api-token-here
+NETWORK_WHITELIST=2G3G-Only  # optional
+```
+
+Then run:
+```bash
+./onomondo_sim_manager.sh
+```
+
+**Note:** The `.env` file is already in `.gitignore` to prevent accidental commits.
+
+#### 4. Config File (.onomondo_config)
 
 Copy the example config file and fill in your values:
 
@@ -137,7 +161,7 @@ chmod 600 ~/.onomondo_config
 chmod 600 .onomondo_config
 ```
 
-#### 4. Interactive Prompt (Fallback)
+#### 5. Interactive Prompt (Fallback)
 
 If no token is provided via the above methods, the script will prompt you:
 
@@ -233,10 +257,16 @@ If errors occur during bulk operations, the script will continue processing rema
 ## Security
 
 - API tokens entered via interactive prompt are not echoed to terminal
-- If using config files, ensure proper file permissions (`chmod 600`)
-- Environment variables are more secure than config files
+- `.env` and `.onomondo_config` files are in `.gitignore` to prevent accidental commits
+- If using config files, ensure proper file permissions (`chmod 600 .env`)
+- Environment variables are more secure than config files for production
 - API tokens are only held in memory during script execution
-- Add `.onomondo_config` to `.gitignore` to avoid committing credentials
+
+**Best practices by use case:**
+- Local development: Use `.env` file (already gitignored)
+- CI/CD pipelines: Use environment variables
+- One-off scripts: Use command line arguments
+- Production servers: Use environment variables with secrets management
 
 ## Troubleshooting
 
