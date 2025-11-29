@@ -1,0 +1,11 @@
+# Onomondo SIM Manager Configuration
+# Copy this file to .onomondo_config and fill in your values
+# IMPORTANT: Never commit .onomondo_config to version control!
+
+# Your Onomondo API token (required)
+# Get this from your Onomondo dashboard
+API_TOKEN="your-api-token-here"
+
+# Network whitelist name for 2G/3G restriction (optional)
+# Leave empty or comment out to skip network configuration
+NETWORK_WHITELIST="2G3G-Only"

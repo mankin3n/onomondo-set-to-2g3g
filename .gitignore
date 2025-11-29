@@ -1,0 +1,14 @@
+# Onomondo config file (contains sensitive API token)
+.onomondo_config
+
+# macOS
+.DS_Store
+
+# Editor files
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+.env
+
